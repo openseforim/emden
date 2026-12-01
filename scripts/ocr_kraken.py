@@ -15,7 +15,7 @@ import pymupdf
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / "kahana_1896_hb37017.pdf"
-KRAKEN = Path(r"C:\Users\ezrab\Ezra Brandt\Claude\syriac-ocr\.venv\Scripts\kraken.exe")
+KRAKEN = Path(r"C:\Users\ezrab\Ezra Brandt\Claude\judaica\syriac-ocr\.venv\Scripts\kraken.exe")
 MODEL = Path(r"C:\Users\ezrab\AppData\Local\htrmopo\htrmopo\1980fa54-b49e-5256-95b6-928290bc48f8\medium.safetensors")
 RAW, OUT = ROOT / "data" / "raw", ROOT / "data" / "kraken"
 RAW.mkdir(parents=True, exist_ok=True)

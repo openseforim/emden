@@ -4,7 +4,7 @@
 import sys, re, difflib
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
-R = Path(r"C:\Users\ezrab\Ezra Brandt\Claude\emden-megillat-sefer\data")
+R = Path(r"C:\Users\ezrab\Ezra Brandt\Claude\judaica\emden-megillat-sefer\data")
 def words(t):
     t = re.sub(r"[^\u05d0-\u05ea\s]", " ", t)
     return t.split()

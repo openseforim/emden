@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
-KRAKEN = Path(r"C:\Users\ezrab\Ezra Brandt\Claude\syriac-ocr\.venv\Scripts\kraken.exe")
+KRAKEN = Path(r"C:\Users\ezrab\Ezra Brandt\Claude\judaica\syriac-ocr\.venv\Scripts\kraken.exe")
 RAW, KSEG, TEXT = ROOT / "data" / "raw", ROOT / "data" / "kseg", ROOT / "data" / "text"
 OUT = ROOT / "data" / "hebrew_paras.json"
 ENV = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
