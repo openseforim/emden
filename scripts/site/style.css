@@ -41,10 +41,9 @@ details.pages summary,details.about summary{cursor:pointer;color:var(--accent);f
 details.about{margin:24px 0;font-size:.95rem}
 
 /* home */
-.home{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;padding-top:12px}
+.wrap.home1{max-width:760px}
+.about-link{margin:4px 0 18px}
 .intro h2{font-size:1.2rem;margin:22px 0 6px}
-.contents{border-left:1px solid var(--line);padding-left:24px}
-.contents h2{font-size:1.2rem;margin:22px 0 6px}
 
 /* reader */
 .page{border-bottom:1px solid var(--line);padding:24px 0}
@@ -92,7 +91,6 @@ blockquote{margin:12px 0;padding:4px 12px;border-left:3px solid var(--accent);co
 .results mark{background:var(--sch);color:var(--schfg)}
 .foot{color:var(--muted);font-size:.85rem;padding:24px 16px 40px}
 
-@media (max-width:900px){.home{grid-template-columns:1fr}.contents{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
 @media (max-width:800px){
   .cols{flex-direction:column;gap:16px}.he{order:1}.en{order:2}.scanimg{order:3}
   .sform{margin-left:0;flex:1 1 100%}.sform input{width:100%}

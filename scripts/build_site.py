@@ -298,7 +298,7 @@ def head(title, desc, extra=""):
 
 
 def bar(chapters, current, reader=False):
-    links = [f'<a href="index.html"{" aria-current=page" if current == "home" else ""}>Introduction</a>']
+    links = [f'<a href="introduction.html"{" aria-current=page" if current == "intro" else ""}>Introduction</a>']
     for c in chapters:
         if c["secs"]:
             cur = " aria-current=page" if current == c["n"] else ""
@@ -469,16 +469,35 @@ def main():
         (DOCS / fname).write_text(page, encoding="utf-8")
         print(f"docs/{fname}: {len(c['secs'])} sections")
 
-    # home page
-    intro = markdown.markdown((SITE / "intro.md").read_text(encoding="utf-8"), extensions=["extra"])
+    # home page: title, one line, "About the book", the shared contents list (openseforim-site/tools/toc.py),
+    # then how to use the reader and the sources, folded
+    sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
+    import toc
+    items = []
+    for c in chapters:
+        if c["secs"]:
+            href = f'ch{c["n"]}.html'
+        else:
+            prev = next((p for p in chapters if p["n"] == c["n"] - 1), None)
+            href = f'ch{prev["n"]}.html#chapter-{c["n"]}' if prev and prev["secs"] else "#"
+        label = c.get("label")
+        items.append({"href": href, "n": "" if label else c["n"],
+                      "title": (f"{html.escape(label)}: " if label else "") + html.escape(c["sub"])})
+    contents = toc.render([{"title": None, "sections": [{"label": "", "items": items}]}],
+                          extras=("Background, index and search", [("background.html", "Background for the reader"),
+                                                                   ("names.html", "Index of names, places and books"),
+                                                                   ("search.html", "Search the Hebrew and the English")]))
+    howto = markdown.markdown((SITE / "intro.md").read_text(encoding="utf-8"), extensions=["extra"])
     home = (head("Jacob Emden, Megillat Sefer: Hebrew and English",
                  "Reader for Jacob Emden's autobiography Megillat Sefer: Kahana's Hebrew text (1896/97) from Gershom Scholem's annotated copy, with an English translation.")
-            + f'<body>{bar(chapters, "home")}<div class="wrap" role="main">'
+            + f'<body>{bar(chapters, "home")}<div class="wrap home1" role="main">'
             + '<div class="top"><h1>Jacob Emden, <i>Megillat Sefer</i></h1>'
-            + '<p class="sub">Hebrew (Kahana, Warsaw 1896/97, from Gershom Scholem\'s copy) with an English translation</p></div>'
-            + f'<div class="home"><article class="intro">{intro}</article>'
-            + f'<aside class="contents"><h2>Contents</h2>{toc_html(chapters)}<p class="sub"><a href="names.html">Index of names, places and books</a></p></aside></div>'
-            + ABOUT + "</div>"
+            + '<p class="sub">His autobiography, in Hebrew (Kahana, Warsaw 1896/97, from Gershom Scholem\'s copy) with an English translation</p></div>'
+            + '<p class="about-link"><a href="introduction.html">About the book →</a></p>'
+            + contents
+            + '<details class="os-edition"><summary>About this edition: how to use the reader, sources and method</summary>'
+            + f'<div class="intro">{howto}{ABOUT}</div></details>'
+            + "</div>"
             # old links (index.html#p12) went to the single-page reader: send them to the chapter page
             + "<script>(function(){var m=" + json.dumps({s["anchor"]: f"ch{c['n']}.html" for c in chapters for s in c["secs"]})
             + ";var h=location.hash.slice(1);if(m[h])location.replace(m[h]+'#'+h);})();</script>"
@@ -516,6 +535,17 @@ def main():
              + "".join(g.replace("<h2>", f'<h2 id="t-{t}">', 1) for g, t in zip(groups, labels)) + "</div>" + foot())
     (DOCS / "names.html").write_text(names, encoding="utf-8")
 
+    # introduction for general readers (INTRODUCTION.md at the repo root)
+    in_md = (ROOT / "INTRODUCTION.md").read_text(encoding="utf-8")
+    in_title = re.match(r"# (.*)\n", in_md).group(1)
+    in_md = re.sub(r"^# .*\n", "", in_md, count=1)
+    intro_page = (head("Megillat Sefer: introduction",
+                       "Jacob Emden, the Eybeschütz controversy, his autobiography Megillat Sefer, and Kahana's edition in Gershom Scholem's copy.")
+                  + f'<body>{bar(chapters, "intro")}<div class="wrap" role="main"><div class="top"><h1>{md(in_title)}</h1></div>'
+                  + f'<article class="intro bgnote">{markdown.markdown(in_md, extensions=["extra"])}</article>'
+                  + '<p class="pn"><a href="index.html">Contents</a> · <a href="ch1.html">Begin with chapter 1 →</a></p></div>' + foot())
+    (DOCS / "introduction.html").write_text(intro_page, encoding="utf-8")
+
     # background for general readers (BACKGROUND.md at the repo root)
     bg_md = (ROOT / "BACKGROUND.md").read_text(encoding="utf-8")
     bg_md = re.sub(r"^# .*\n", "", bg_md, count=1)
@@ -548,7 +578,7 @@ def main():
 
 
 ABOUT = """
-<details class="about"><summary>Sources and method</summary>
+<h2>Sources and method</h2>
 <p><b>Hebrew:</b> David Kahana's edition (Warsaw 1896/97), from the HebrewBooks scan no. 37017, which is Gershom
 Scholem's copy (his library stamp is on scan p. 196). OCR by Kraken with the PP-OCRv6 model, then checked line by line
 against the scan by Claude. Running heads and page numbers are removed; Kahana's footnote calls are shown as small
@@ -565,8 +595,7 @@ style <span class="sch">⟨S: …⟩</span> is used. Typed sheets bound into the
 handwritten sheet (after p. 58) are given as "insert" sections. The HebrewBooks scan cuts off part of the right
 margin; the NLI scan of the same copy (258 images) shows the full margins and has not yet been used.</p>
 <p><b>Not the manuscript:</b> Kahana's text is not a full transcription of the Oxford manuscript (Bodleian, MS. Mich. 587; Neubauer
-1723). A critical edition by Jacob J. Schacter has been announced.</p>
-</details>"""
+1723). A critical edition by Jacob J. Schacter has been announced.</p>"""
 
 if __name__ == "__main__":
     main()
