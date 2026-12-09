@@ -493,7 +493,7 @@ def main():
             + f'<body>{bar(chapters, "home")}<div class="wrap home1" role="main">'
             + '<div class="top"><h1>Jacob Emden, <i>Megillat Sefer</i></h1>'
             + '<p class="sub">His autobiography, in Hebrew (Kahana, Warsaw 1896/97, from Gershom Scholem\'s copy) with an English translation</p></div>'
-            + '<p class="about-link"><a href="introduction.html">About the book →</a></p>'
+            + '<p class="about-link"><a href="introduction.html">Introduction →</a></p>'
             + contents
             + '<details class="os-edition"><summary>About this edition: how to use the reader, sources and method</summary>'
             + f'<div class="intro">{howto}{ABOUT}</div></details>'
