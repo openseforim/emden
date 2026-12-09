@@ -8,7 +8,6 @@ html{scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Noto Serif",Georgia,serif}
 a{color:var(--accent)}
 .wrap{max-width:1250px;margin:0 auto;padding:0 16px}
-body.show-scan .wrap{max-width:1700px}
 
 /* top bar */
 .bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);font-size:.88rem}
@@ -56,13 +55,6 @@ details.about{margin:24px 0;font-size:.95rem}
 .cols{display:flex;gap:32px;margin-top:12px}
 .cols>*{flex:1 1 0;min-width:0}
 .he{font-family:"Noto Serif Hebrew",serif;font-size:1.12rem;line-height:1.9}
-.scanimg{display:none;margin:0}
-.scanimg img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
-.scanimg figcaption{font-size:.8rem;color:var(--muted)}
-:root[data-theme="dark"] .scanimg img{filter:invert(.88) hue-rotate(180deg)}
-@media (prefers-color-scheme: dark){:root:not([data-theme]) .scanimg img{filter:invert(.88) hue-rotate(180deg)}}
-:root[data-theme="paper"] .scanimg img{filter:sepia(.35);background:#f8f1e1}
-body.show-scan .scanimg{display:block}
 body.view-he .en,body.view-en .he{display:none}
 body.no-knotes .knotes,body.no-knotes .knotes-en,body.no-knotes .fn,body.no-knotes .fn-en{display:none}
 .fn{color:var(--accent);font-size:.7em}
@@ -92,11 +84,10 @@ blockquote{margin:12px 0;padding:4px 12px;border-left:3px solid var(--accent);co
 .foot{color:var(--muted);font-size:.85rem;padding:24px 16px 40px}
 
 @media (max-width:800px){
-  .cols{flex-direction:column;gap:16px}.he{order:1}.en{order:2}.scanimg{order:3}
+  .cols{flex-direction:column;gap:16px}.he{order:1}.en{order:2}
   .sform{margin-left:0;flex:1 1 100%}.sform input{width:100%}
   .bar{position:static}html{scroll-padding-top:8px}
 }
-@media (min-width:801px){.scanimg{position:sticky;top:64px;align-self:flex-start}}
 .sch-v::before,.sch-x::before{font-size:.72em;font-weight:600;margin-right:3px;vertical-align:1px;letter-spacing:.02em}
 .sch-v::before{content:"V +"}
 .sch-x::before{content:"X ⇄"}

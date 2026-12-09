@@ -37,19 +37,7 @@
   notes.addEventListener('change', function () { applyNotes(notes.checked); });
   applyNotes(get('ms-notes', '1') === '1');
 
-  // scan images: load only when the scan view is on
-  var scan = document.getElementById('opt-scan');
-  function applyScan(on) {
-    body.classList.toggle('show-scan', on); scan.checked = on; set('ms-scan', on ? '1' : '0');
-    if (on) document.querySelectorAll('.scanimg img[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
-  }
-  scan.addEventListener('change', function () {
-    var top = document.elementFromPoint(window.innerWidth / 2, 140);
-    var sec = top && top.closest ? top.closest('.page') : null;
-    applyScan(scan.checked);
-    if (sec) sec.scrollIntoView();
-  });
-  applyScan(get('ms-scan', '0') === '1');
+  // the page scan: the shared Scan panel (/assets/os-scan.js) shows docs/scans/sNNN.png of the page being read.
 
   // "Suggest a correction": prefill a GitHub issue with the page link and any selected words
   document.querySelectorAll('.page').forEach(function (sec) {

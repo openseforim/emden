@@ -313,7 +313,6 @@ def bar(chapters, current, reader=False):
       <button type="button" data-view="both">Both</button><button type="button" data-view="he">Hebrew</button><button type="button" data-view="en">English</button>
     </span>
     <label><input type="checkbox" id="opt-notes" checked> Kahana's notes</label>
-    <label><input type="checkbox" id="opt-scan"> Scan</label>
   </div>"""
     return f"""<div class="bar"><div class="wrap barin">
   <a class="brand" href="index.html">Megillat Sefer</a>
@@ -441,11 +440,10 @@ def main():
   <header><h2><a class="self" href="#{anchor}">{html.escape(s['title'])}</a></h2>
   <span class="meta">{f'<span class="badge {status}">{html.escape(badge)}</span>' if badge else ""}
   <a class="fix" href="{REPO}/issues/new" target="_blank" rel="noopener">Report a mistake</a>
-  <a class="scanlink" href="{HB.format(scan)}" target="_blank" rel="noopener">HebrewBooks scan {scan} ↗</a></span></header>
+  <a class="scanlink" href="{HB.format(scan)}" target="_blank" rel="noopener" data-scan-img="scans/s{scan:03d}.png" data-scan-label="{html.escape(s['title'])}">HebrewBooks scan {scan} ↗</a></span></header>
   <div class="cols">
     <div class="en" lang="en">{en_html}{kn_html}</div>
     <div class="he" dir="rtl" lang="he">{hebrew(scan) if hebrew_plain(scan) else '<p class="pending" dir="ltr">The checked Hebrew of this page is not ready yet (OCR pending). See the scan.</p>'}{f'<ol class="knotes">{he_notes_html}</ol>' if he_notes_html else ''}</div>
-    <figure class="scanimg"><img data-src="scans/s{scan:03d}.png" alt="Scan page {scan} (Scholem's copy of Kahana's edition)" width="1094" height="1719" loading="lazy"><figcaption>Scan {scan}</figcaption></figure>
   </div>
   {sch_html}
 </section>""")
