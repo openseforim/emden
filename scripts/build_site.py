@@ -467,10 +467,9 @@ def main():
         (DOCS / fname).write_text(page, encoding="utf-8")
         print(f"docs/{fname}: {len(c['secs'])} sections")
 
-    # home page: title, one line, "About the book", the shared contents list (openseforim-site/tools/toc.py),
+    # home page: title, one line, "About the book", the shared contents list (the build kit, oskit.toc),
     # then how to use the reader and the sources, folded
-    sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
-    import toc
+    from oskit import toc  # the shared build kit (openseforim/kit, module oskit.toc)
     items = []
     for c in chapters:
         if c["secs"]:
@@ -600,15 +599,12 @@ if __name__ == "__main__":
 
 
 # --- Open Seforim post-build: canonical and social tags, descriptions, lang, CSS/JS version stamps.
-# The tool lives in the org site clone (openseforim-site/tools/postbuild.py); the build stops if it is missing or fails.
+# The tool is in the build kit (oskit.postbuild, repo openseforim/kit); the build stops if it fails.
 def _os_postbuild():
     import subprocess
     from pathlib import Path as _P
     claude = _P(__file__).resolve().parents[2]
-    tool = claude / "openseforim-site" / "tools" / "postbuild.py"
-    if not tool.exists():
-        sys.exit(f"Open Seforim postbuild not found: {tool} (clone openseforim-site beside this repo)")
-    subprocess.run([sys.executable, str(tool), "emden", str(claude / "emden-megillat-sefer/docs")], check=True)
+    subprocess.run([sys.executable, "-m", "oskit.postbuild", "emden", str(claude / "emden-megillat-sefer/docs")], check=True)
 
 
 if __name__ == "__main__":
