@@ -1,11 +1,20 @@
-# This reader's pages are committed in this repository (no build step). The workflow takes them as they are, makes
-# the download files and the search index with the shared build kit (openseforim/kit), and checks the pages.
-# Trial of 18-Dec-2026: deploy is false, so nothing is published by it; the site is still published from the branch.
+# Publish this reader with the shared build kit (openseforim/kit) on GitHub Actions.
+# The pages of this reader are committed in this repository (folder "docs"): there is no build step here. The
+# workflow takes the pages as they are, runs the kit's post-build pass (head, footer, links), makes the download
+# files and the search index, checks the pages against the live site, and publishes them to GitHub Pages.
+# The weekly run picks up a new version of the build kit.
 name: build
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"
   workflow_dispatch:
+    inputs:
+      allow-shrink:
+        description: "allow pages to vanish or lose text (a change that is meant)"
+        type: boolean
+        default: false
 jobs:
   build:
     uses: openseforim/kit/.github/workflows/build-reader.yml@v0
@@ -14,8 +23,8 @@ jobs:
       kit-ref: v0
       build: "true"
       pages: "docs"
-      compare: true
-      deploy: false
+      deploy: true
+      allow-shrink: ${{ inputs.allow-shrink == true }}
     permissions:
       contents: read
       pages: write
