@@ -1,0 +1,22 @@
+# This reader's pages are committed in this repository (no build step). The workflow takes them as they are, makes
+# the download files and the search index with the shared build kit (openseforim/kit), and checks the pages.
+# Trial of 18-Dec-2026: deploy is false, so nothing is published by it; the site is still published from the branch.
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    uses: openseforim/kit/.github/workflows/build-reader.yml@v0
+    with:
+      slug: emden
+      kit-ref: v0
+      build: "true"
+      pages: "docs"
+      compare: true
+      deploy: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
