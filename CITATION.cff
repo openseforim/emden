@@ -9,10 +9,19 @@ abstract: "Kahana's Hebrew text (1896/97) from Gershom Scholem's annotated copy,
 license: CC-BY-SA-4.0
 url: "https://openseforim.org/emden/"
 repository-code: "https://github.com/openseforim/emden"
+languages:
+  - eng
+  - heb
 keywords:
   - "Judaica"
   - "Hebrew"
   - "digital humanities"
   - "translation"
   - "digital edition"
+  - "Jacob Emden"
+  - "Hebrew autobiography"
+  - "Emden–Eybeschütz controversy"
+  - "Sabbateanism"
+  - "Altona"
+  - "18th century"
 doi: "10.5281/zenodo.24458128"
