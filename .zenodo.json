@@ -2,7 +2,7 @@
   "title": "Jacob Emden, Megillat Sefer: reading edition with English translation",
   "upload_type": "publication",
   "publication_type": "book",
-  "description": "<p>Kahana's Hebrew text (1896/97) from Gershom Scholem's annotated copy, with an English translation.</p><p>Kraken OCR checked line by line against the scan; English translation made with Claude (Anthropic).</p><p>Read online: <a href=\"https://openseforim.org/emden/\">https://openseforim.org/emden/</a></p>",
+  "description": "<p>Kahana's Hebrew text (1896/97) from Gershom Scholem's annotated copy, with an English translation.</p><p>Kraken OCR checked line by line against the scan; English translation made with Claude (Anthropic).</p><p>Language: Hebrew text with an English translation (ISO 639-3: heb, eng).</p><p>Read online: <a href=\"https://openseforim.org/emden/\">https://openseforim.org/emden/</a></p>",
   "creators": [
     {
       "name": "Brand, Ezra"
@@ -15,7 +15,13 @@
     "Hebrew",
     "digital humanities",
     "translation",
-    "digital edition"
+    "digital edition",
+    "Jacob Emden",
+    "Hebrew autobiography",
+    "Emden–Eybeschütz controversy",
+    "Sabbateanism",
+    "Altona",
+    "18th century"
   ],
   "language": "eng",
   "related_identifiers": [
